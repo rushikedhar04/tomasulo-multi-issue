@@ -1,0 +1,18 @@
+# Test 10: writes to R0 are ignored (R0 is hardwired to 0), negative numbers,
+# Sub, and lower/mixed-case input text.
+                  # of rs   Cycles in EX   Cycles in Mem   # of FUs
+Integer adder        3          1                              1
+FP adder             2          2                              1
+FP multiplier        2          4                              1
+Load/store unit      2          1               2              1
+
+ROB entries = 16
+Issue width = 3
+r1=-5, f1=-1.5
+
+addi r0, r0, 5
+add r2, r0, r0
+sub R3, R0, R1
+ADDI R4, R1, -10
+add.D f2, f1, f1
+MULT.d F3, F2, F1

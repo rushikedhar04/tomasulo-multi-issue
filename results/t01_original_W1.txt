@@ -1,0 +1,39 @@
+Issue width = 1 (CDBs = 1, commits/cycle = 1)
+
+                        ISSUE   EX        MEM       WB      COMMIT  
+Ld F2 0(R1)             1       2         3-7       9       10      
+Mult.d F4 F2 F20        2       10-24     -         25      26      
+Ld F6 0(R2)             3       4         8-12      14      27      
+Add.d F6 F4 F6          4       26-29     -         30      31      
+Sd F6 0(R2)             5       6         32-36     -       32      
+Addi R1 R1 -4           6       7         -         8       33      
+Addi R2 R2 -4           7       8         -         10      34      
+Bne R1 R0 -3            8       9         -         -       34      
+Addi R1 R1 -4           10      11        -         12      35      
+Addi R2 R2 -4           11      12        -         13      36      
+Bne R1 R0 -3            12      13        -         -       36      
+Addi R1 R1 -4           14      15        -         16      37      
+Addi R2 R2 -4           15      16        -         17      38      
+Bne R1 R0 -3            16      17        -         -       38      
+Add.d F20 F2 F2         18      19-22     -         23      39      
+
+REGISTER VALUES
+            R0     R1     R2     R3     R4     R5     R6     R7     R8     R9    R10    R11    R12    R13    R14    R15
+value:       0      0     20      0      0      0      0      0      0      0      0      0      0      0      0      0
+           R16    R17    R18    R19    R20    R21    R22    R23    R24    R25    R26    R27    R28    R29    R30    R31
+value:       0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0
+            F0     F1     F2     F3     F4     F5     F6     F7     F8     F9    F10    F11    F12    F13    F14    F15
+value:     0.0    0.0    1.0    0.0    3.0    0.0    7.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0
+           F16    F17    F18    F19    F20    F21    F22    F23    F24    F25    F26    F27    F28    F29    F30    F31
+value:     0.0    0.0    0.0    0.0    2.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0
+
+NON-ZERO MEMORY VALUES
+Addresses Values
+4         3.0
+8         2.0
+12        1.0
+24        6.0
+28        5.0
+32        7.0
+
+SUMMARY: 15 instructions committed in 39 cycles, IPC = 0.385

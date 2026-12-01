@@ -1,0 +1,22 @@
+# Test 9: very small ROB and reservation stations, so issue keeps stalling
+# on full structures. Results must still be correct for every width.
+                  # of rs   Cycles in EX   Cycles in Mem   # of FUs
+Integer adder        1          1                              1
+FP adder             1          3                              1
+FP multiplier        1          6                              1
+Load/store unit      2          1               3              1
+
+ROB entries = 4
+Issue width = 4
+R1=8, F1=1.0, F2=2.0
+Mem[8]=5.0, Mem[12]=6.0
+
+Ld F3, 0(R1)
+Ld F4, 4(R1)
+Mult.d F5, F3, F4
+Add.d F6, F5, F1
+Mult.d F7, F2, F2
+Add.d F8, F7, F6
+Addi R2, R1, 4
+Sd F8, 0(R2)
+Sub.d F9, F8, F1

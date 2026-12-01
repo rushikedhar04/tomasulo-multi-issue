@@ -1,0 +1,24 @@
+# Test 4: 12 independent integer instructions with 4 integer adders.
+# Only the issue width limits speed here, so IPC should approach W.
+                  # of rs   Cycles in EX   Cycles in Mem   # of FUs
+Integer adder        8          1                              4
+FP adder             3          3                              1
+FP multiplier        2          10                             1
+Load/store unit      3          1               4              1
+
+ROB entries = 64
+Issue width = 4
+R1=1, R2=2
+
+Addi R3, R0, 3
+Addi R4, R0, 4
+Addi R5, R0, 5
+Addi R6, R0, 6
+Add R7, R1, R2
+Add R8, R2, R2
+Sub R9, R2, R1
+Addi R10, R0, 10
+Addi R11, R0, 11
+Addi R12, R0, 12
+Add R13, R1, R1
+Sub R14, R1, R2

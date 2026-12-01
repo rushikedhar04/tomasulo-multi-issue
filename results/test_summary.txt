@@ -1,0 +1,61 @@
+t01_original           W=1  PASS  cycles= 39  IPC=0.385
+t01_original           W=2  PASS  cycles= 35  IPC=0.429
+t01_original           W=3  PASS  cycles= 35  IPC=0.429
+t01_original           W=4  PASS  cycles= 35  IPC=0.429
+t02_handout_sample     W=1  PASS  cycles=  9  IPC=0.333
+t02_handout_sample     W=2  PASS  cycles=  8  IPC=0.375
+t02_handout_sample     W=3  PASS  cycles=  8  IPC=0.375
+t02_handout_sample     W=4  PASS  cycles=  8  IPC=0.375
+t03_independent_mixed  W=1  PASS  cycles= 20  IPC=0.600
+t03_independent_mixed  W=2  PASS  cycles= 13  IPC=0.923
+t03_independent_mixed  W=3  PASS  cycles= 11  IPC=1.091
+t03_independent_mixed  W=4  PASS  cycles= 10  IPC=1.200
+t04_independent_int_4fu W=1  PASS  cycles= 15  IPC=0.800
+t04_independent_int_4fu W=2  PASS  cycles=  9  IPC=1.333
+t04_independent_int_4fu W=3  PASS  cycles=  7  IPC=1.714
+t04_independent_int_4fu W=4  PASS  cycles=  6  IPC=2.000
+t05_raw_chain          W=1  PASS  cycles= 30  IPC=0.200
+t05_raw_chain          W=2  PASS  cycles= 30  IPC=0.200
+t05_raw_chain          W=3  PASS  cycles= 30  IPC=0.200
+t05_raw_chain          W=4  PASS  cycles= 30  IPC=0.200
+t06_renaming_same_group W=1  PASS  cycles= 23  IPC=0.391
+t06_renaming_same_group W=2  PASS  cycles= 20  IPC=0.450
+t06_renaming_same_group W=3  PASS  cycles= 19  IPC=0.474
+t06_renaming_same_group W=4  PASS  cycles= 19  IPC=0.474
+t07_memory_forwarding  W=1  PASS  cycles= 37  IPC=0.216
+t07_memory_forwarding  W=2  PASS  cycles= 37  IPC=0.216
+t07_memory_forwarding  W=3  PASS  cycles= 37  IPC=0.216
+t07_memory_forwarding  W=4  PASS  cycles= 37  IPC=0.216
+t08_loop_branches      W=1  PASS  cycles= 33  IPC=0.576
+t08_loop_branches      W=2  PASS  cycles= 29  IPC=0.655
+t08_loop_branches      W=3  PASS  cycles= 25  IPC=0.760
+t08_loop_branches      W=4  PASS  cycles= 25  IPC=0.760
+t09_structural_stalls  W=1  PASS  cycles= 29  IPC=0.310
+t09_structural_stalls  W=2  PASS  cycles= 29  IPC=0.310
+t09_structural_stalls  W=3  PASS  cycles= 29  IPC=0.310
+t09_structural_stalls  W=4  PASS  cycles= 29  IPC=0.310
+t10_r0_and_negatives   W=1  PASS  cycles= 14  IPC=0.429
+t10_r0_and_negatives   W=2  PASS  cycles= 12  IPC=0.500
+t10_r0_and_negatives   W=3  PASS  cycles= 11  IPC=0.545
+t10_r0_and_negatives   W=4  PASS  cycles= 11  IPC=0.545
+t11_slow_int_unpipelined W=1  PASS  cycles= 15  IPC=0.533
+t11_slow_int_unpipelined W=2  PASS  cycles= 12  IPC=0.667
+t11_slow_int_unpipelined W=3  PASS  cycles= 12  IPC=0.667
+t11_slow_int_unpipelined W=4  PASS  cycles= 12  IPC=0.667
+
+Width 1 vs original starter code on t01 (15 instructions): IDENTICAL timing
+
+test                   instr     W=1     W=2     W=3     W=4  speedup4
+t01_original              15      39      35      35      35     1.11x
+t02_handout_sample         3       9       8       8       8     1.12x
+t03_independent_mixed     12      20      13      11      10     2.00x
+t04_independent_int_4fu    12      15       9       7       6     2.50x
+t05_raw_chain              6      30      30      30      30     1.00x
+t06_renaming_same_group     9      23      20      19      19     1.21x
+t07_memory_forwarding      8      37      37      37      37     1.00x
+t08_loop_branches         19      33      29      25      25     1.32x
+t09_structural_stalls      9      29      29      29      29     1.00x
+t10_r0_and_negatives       6      14      12      11      11     1.27x
+t11_slow_int_unpipelined     8      15      12      12      12     1.25x
+
+ALL TESTS PASSED

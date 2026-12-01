@@ -1,0 +1,23 @@
+# Test 7: loads and stores to the same and different addresses.
+# Ld F4 must see the F2 written by the store, Ld F6 reads memory,
+# and Ld F10 must get F8 from the second store, not the old Mem[24]=7.0.
+# Expected: F4=9.5, F6=2.5, F8=12, Mem[24]=12, F10=12, F12=114, Mem[28]=114.
+                  # of rs   Cycles in EX   Cycles in Mem   # of FUs
+Integer adder        2          1                              1
+FP adder             3          3                              1
+FP multiplier        2          10                             1
+Load/store unit      6          1               4              1
+
+ROB entries = 32
+Issue width = 2
+R1=16, F2=9.5
+Mem[16]=1.0, Mem[20]=2.5, Mem[24]=7.0
+
+Sd F2, 0(R1)
+Ld F4, 0(R1)
+Ld F6, 4(R1)
+Add.d F8, F4, F6
+Sd F8, 8(R1)
+Ld F10, 8(R1)
+Mult.d F12, F10, F2
+Sd F12, 12(R1)
